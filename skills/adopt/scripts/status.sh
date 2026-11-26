@@ -60,12 +60,17 @@ last_run() {
   fi
 }
 
+# The table is an index for /jeanz:correct and this script. No session needs it: a check's own failure message carries its rule.
+# So it lives in rule-table.md at the project root, or in the operator's own folder there, which no agent loads by itself
+# and every agent, of any tool, can read. A table in an instruction file costs context in every session.
 table=""
-for f in "$REPO/CLAUDE.md" "$REPO/.claude/CLAUDE.md" "$REPO/AGENTS.md"; do
+for f in "$REPO"/rule-table.md "$REPO"/*/rule-table.md "$REPO/CLAUDE.md" "$REPO/.claude/CLAUDE.md" "$REPO/AGENTS.md"; do
   if [ -z "$table" ] && [ -f "$f" ] && has_rule_table "$f"; then table="${f#"$REPO"/}"; fi
 done
-if [ -n "$table" ]; then
+if [ -n "$table" ] && [ "${table##*/}" = rule-table.md ]; then
   line "1 checks in code" "rule table in $table"
+elif [ -n "$table" ]; then
+  line "1 checks in code" "rule table in $table, which every session loads: move it to rule-table.md in your own folder"
 else
   line "1 checks in code" "no rule table: /jeanz:correct"
   behind="$behind 1"

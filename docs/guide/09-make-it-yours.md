@@ -39,7 +39,7 @@ When you correct agents for the same mistake again and again, or want to tighten
 3. Runtime verification (`verify-<app>`) feature recipe or driver check.
 4. Web UI property (`properties-<app>`) in `spec/properties.ts` plus its `SKILL.md` row.
 5. Formal check model or invariant when one covers that code.
-6. Prose or `CLAUDE.md` rule last, only for judgment calls.
+6. A written rule last, only for judgment calls, in the instruction file of the folder it governs.
 
 Human review isn't on the list. A reviewer who must catch the same mistake on every PR is the problem this fixes:
 
@@ -47,7 +47,7 @@ Human review isn't on the list. A reviewer who must catch the same mistake on ev
 /correct agents keep calling the database client directly instead of going through the repository layer
 ```
 
-`/correct` never edits product code directly — if a mistake really needs a product architecture or type refactor, it adds the strongest validation check now and flags the product refactor for `/poteto-mode` so product code always flows through the verification loop. It also syncs directly affected entries across existing layers, proves every new check fails without the fix, and keeps the `CLAUDE.md` rule table indexing every layer. If an ideal layer isn't installed yet, it falls back to the highest existing layer and notes the gap for `/adopt`.
+`/correct` never edits product code directly — if a mistake really needs a product architecture or type refactor, it adds the strongest validation check now and flags the product refactor for `/poteto-mode` so product code always flows through the verification loop. It also syncs directly affected entries across existing layers, proves every new check fails without the fix, and keeps the rule table in `rule-table.md` indexing every layer. If an ideal layer isn't installed yet, it falls back to the highest existing layer and notes the gap for `/adopt`.
 
 Run it with no argument and it finds the classes from history on its own. `/reflect` and `/correct` split the work. `/reflect` improves skills from one session. `/correct` updates the repo's validation layers so a mistake class can't pass again.
 

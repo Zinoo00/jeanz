@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 jeanz is the same for every project. Adopting a project means building that project's own layers with jeanz's skills, in the order below. Each layer makes the next one cheaper. Automation on top of weak lower layers only produces more to clean up.
 
-Everything this skill writes goes in the project, in its code, its `CLAUDE.md`, and its `.claude/skills/`. When the repo is not the user's to change, generated skills go in `~/.claude/skills/`, and nothing is committed to the repo. Nothing about the project goes into jeanz. If the project does not fit a jeanz skill, change the project or its generated skill. Change jeanz only for a flaw any project would hit, and add a fixture case that fails without the change.
+Everything this skill writes goes in the project. It goes in the code, in `.claude/skills/`, in `rule-table.md`, and in `CLAUDE.md` only for a rule that every task needs. When the repo is not the user's to change, generated skills go in `~/.claude/skills/`, and nothing is committed to the repo. Nothing about the project goes into jeanz. If the project does not fit a jeanz skill, change the project or its generated skill. Change jeanz only for a flaw any project would hit, and add a fixture case that fails without the change.
 
 ## 0. See where the project stands
 
@@ -16,7 +16,7 @@ Run `scripts/status.sh <repo> [app]` from this skill's folder. It prints which l
 
 ## 1. Checks in code
 
-Run [correct](../correct/SKILL.md) on the repo's history. It encodes repeated mistakes across the existing validation layers and records each rule in `CLAUDE.md`. It leaves product code untouched and flags any needed design or type refactors for `/jeanz:poteto-mode`. This layer comes first because only it stops a mistake before code lands.
+Run [correct](../correct/SKILL.md) on the repo's history. It encodes repeated mistakes across the existing validation layers. It records each rule, with what enforces it, in `rule-table.md`, a file no agent loads by itself. It leaves product code untouched and flags any needed design or type refactors for `/jeanz:poteto-mode`. This layer comes first because only it stops a mistake before code lands.
 
 ## 2. Runtime verification
 

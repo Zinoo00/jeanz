@@ -8,7 +8,7 @@ The order comes from Lauren Tan's talk "All Code Is Slop (Except Mine)". Most of
 
 | # | Layer | jeanz skill | What the project gets |
 |---|---|---|---|
-| 1 | Checks in code | `/jeanz:correct` | Lints, CI checks, tests, targeted cross-layer validation sync, and a rule table in `CLAUDE.md` without editing product code |
+| 1 | Checks in code | `/jeanz:correct` | Lints, CI checks, tests, targeted cross-layer validation sync, and a rule table in the operator's own `rule-table.md` without editing product code |
 | 2 | Runtime verification | `/jeanz:create-verification-skill`, `/jeanz:maintain-verification-skill` | `verify-<app>`, which starts the app, drives it, captures evidence, cleans up, and maps the features |
 | 3 | Property checks, for a web UI | `/jeanz:create-property-skill`, `/jeanz:maintain-property-skill` | `properties-<app>`, which explores the app at random and checks rules in every state |
 | 4 | Formal checks | `/jeanz:create-formal-verification-skill`, `/jeanz:statechart` | A model or a proof for the code where a bug costs most |
@@ -23,7 +23,7 @@ New work starts with `/jeanz:grill-me`, which is jeanz's own too. It interviews 
 - **The baseline** is jeanz, with its skills, templates, fixture, and checks. It is the same for every project.
 - **The tuning** is the project's own generated skills, rule table, and code.
 
-When a project does not fit, the project or its generated skill changes. jeanz changes only for a flaw any project would hit, and the change comes with a fixture case that fails without it. The rule table in [CLAUDE.md](../CLAUDE.md) says what enforces each part of this, and which parts rest on judgment.
+When a project does not fit, the project or its generated skill changes. jeanz changes only for a flaw any project would hit, and the change comes with a fixture case that fails without it. The rule table in [rule-table.md](../rule-table.md) says what enforces each part of this, and which parts rest on judgment.
 
 ## Main loop and verification loop
 

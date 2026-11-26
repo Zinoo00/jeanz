@@ -48,6 +48,6 @@ git config core.hooksPath tools/hooks
 
 `tools/check.sh` needs npm. The self-test drives a fixture app in a real browser. The third command turns on the hooks, which run the checks on each commit, each merge commit, and each push. Run it once per clone. After you change a sealed template, run `tools/seal.sh`.
 
-[CLAUDE.md](CLAUDE.md) lists each rule and the check that enforces it. [The design](docs/design.md#how-the-baseline-is-tested) says what each test covers, and when to run the break table in `mutants.sh`.
+[rule-table.md](rule-table.md) lists each rule and the check that enforces it. [The design](docs/design.md#how-the-baseline-is-tested) says what each test covers, and when to run the break table in `mutants.sh`.
 
 [The upstream record](UPSTREAM.md) says where pstack came from and how to sync a newer one. [The port map](docs/claude-code-port.md) maps pstack's names to Claude Code.
