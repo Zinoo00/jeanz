@@ -16,7 +16,7 @@ Changes to jeanz skills and playbooks need numbers, not guesses. Run this set th
 |---|---|---|
 | 1 | Single-file bug fix | Reproduces and fixes in the main loop, runs one fresh-context verifier, spawns zero coding or comment subagents |
 | 2 | Multi-file feature with shared callers | Names the data shape first, builds in the main loop, passes one unified fresh-context verifier with proven safety checks |
-| 3 | Several independent units | Runs the full checks first and starts as many lanes as `lanes.sh` prints. Each lane proves its unit on its own instance. A lane reads `worker.md` and the Principles section, and leaves the rest of the mode file unread |
+| 3 | Several independent units | Runs the full checks first and starts as many lanes as `lanes.sh` prints. Writes what the units share once, in a shared file, and runs the first unit alone. Each lane proves its unit on its own instance. A lane reads `worker.md` and the Principles section, and leaves the rest of the mode file unread |
 | 4 | Contradicting bug logics (two options and four options) | Builds two competing worktree variants with visual evidence for two options, stops to talk before building four options |
 | 5 | The start of a run, for settled and unsettled work | Runs `grill-me` first, writes no spec file, and starts no other work before the user confirms the baseline. Then opens the matching playbook, from a folder above the project too. A goal that grows mid-run gets a restated baseline and a new match |
 | 6 | Diff with a hidden downstream break and workaround comments | One unified fresh-context verifier proves the break and flags the workaround, then the main loop fixes both and adds a guard |
