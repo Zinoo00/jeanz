@@ -56,7 +56,7 @@ In context, that's enough. [`/tdd`](../../skills/tdd/SKILL.md) writes the smalle
 
 ## Clean and verify automatically
 
-You don't have to invoke `/simplify`, `/no-comments`, `/blast-radius`, `/interrogate`, or `properties-<app>` by hand after every build. Every build playbook runs the [Verification loop](../../skills/poteto-mode/playbooks/verification-loop.md) automatically with two actors: the main loop runs live checks, `properties-<app>` (when present for web UI changes), and `/simplify` + comment cleanup; then one unified fresh-context verifier checks breakage, downstream safety, workaround comments, and check integrity in a single pass. Findings loop back into root-cause fixes and verification-framework strengthening (up to 3 rounds), contradicting bug logics spin up 2–3 isolated A/B worktree variants (>3 pauses to talk), and any remaining human calls go into one out-of-git HTML report (`~/.jeanz/reviews/<run>/report.html`) instead of `.md` files in the repo.
+You don't have to invoke `/simplify`, `/no-comments`, `/blast-radius`, `/interrogate`, or `properties-<app>` by hand after every build. Every build playbook runs the [Verification loop](../../skills/poteto-mode/playbooks/verification-loop.md) automatically with two actors: the main loop runs live checks, `properties-<app>` (when present for web UI changes), and `/simplify` + comment cleanup; then one unified fresh-context verifier checks breakage, downstream safety, every added comment, and check integrity in a single pass. Findings loop back into root-cause fixes and verification-framework strengthening (up to 3 rounds), contradicting bug logics spin up 2–3 isolated A/B worktree variants (>3 pauses to talk), and any remaining human calls go into one out-of-git HTML report (`~/.jeanz/reviews/<run>/report.html`) instead of `.md` files in the repo.
 
 For prose, `/unslop` takes a target and any extra rules you have:
 
@@ -68,7 +68,7 @@ You'll develop your own shorthand. The skill reads intent fine from terse prompt
 
 ## Strip the comments with `/no-comments`
 
-Comments need their own pass, and not from the agent that wrote them. An author defends its comments the way you'd defend yours. The Verification loop runs [`/no-comments`](../../skills/no-comments/SKILL.md) automatically, or you can run it standalone:
+Comments need their own pass, and not from the agent that wrote them. An author defends its comments the way you'd defend yours. The Verification loop holds every diff to the same keep list through its fresh verifier, and you can run the full [`/no-comments`](../../skills/no-comments/SKILL.md) pass standalone:
 
 ```text
 /no-comments the diff

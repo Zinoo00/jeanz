@@ -27,7 +27,7 @@ When a project does not fit, the project or its generated skill changes. jeanz c
 
 ## Main loop and verification loop
 
-One unit of work runs with two actors. The main loop reads, codes, runs local checks, cleans slop and comments, and fixes failures. One fresh-context verifier subagent then checks breakage, downstream safety, workaround comments, and check integrity in one pass. Several independent units run in [lanes](#lanes). Other subagents run only for two to three competing worktrees on contradicting bug logics, high-stakes panels, or bulk read-only searches.
+One unit of work runs with two actors. The main loop reads, codes, runs local checks, cleans slop and comments, and fixes failures. One fresh-context verifier subagent then checks breakage, downstream safety, every added comment, and check integrity in one pass. Several independent units run in [lanes](#lanes). Other subagents run only for two to three competing worktrees on contradicting bug logics, high-stakes panels, or bulk read-only searches.
 
 After any code change, `poteto-mode` runs the [Verification loop](../skills/poteto-mode/playbooks/verification-loop.md) automatically without waiting for the user. It runs local tests, `verify-<app>`, and `properties-<app>` when present for web UI changes, then calls the single fresh-context verifier. Proven findings loop back into main-loop fixes and verification-framework strengthening for up to three rounds, never weakening an existing check. More than three contradicting options stop for a talk with the user. Any remaining blockers, human calls, or competing variants go into one out-of-git HTML report under `~/.jeanz/reviews/` instead of markdown files in the repo.
 

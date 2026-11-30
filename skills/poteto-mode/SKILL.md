@@ -23,6 +23,7 @@ The Principles section below grounds every trigger. The remaining triggers live 
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 - After any code change → run **Verification loop** (`playbooks/verification-loop.md`) automatically before opening a PR or reporting done. The chat that owns the run runs it. A delegate proves its own unit and leaves the loop to that chat, unless its kickoff hands it the loop for its unit, as a background lane's does. The main loop runs local checks, `verify-<app>`, `properties-<app>` (when present for web UI changes), and cleanup; one unified fresh-context verifier audits breakage, blast radius, comments, and check integrity; findings loop back into root-cause fixes and verification-framework strengthening without waiting for manual calls.
+- Before review → no comment the diff adds survives outside the keep list in `../../agents/comment-sicko.md`. The Verification loop enforces it, and its verifier judges each comment you keep. Run **no-comments** itself only when the user asks for the full pass.
 - Contradicting bug logics that evidence cannot settle → build 2–3 variants in isolated worktree branches for the user to choose (>3 stops to talk first).
 - Unresolved blockers, human calls, or A/B comparisons → write one consolidated visual report outside git (`~/.jeanz/reviews/<run>/report.html` with `shots/`, or the host's native artifact viewer), never `.md` report files in the repo. Skip when the run finishes clean.
 - Shipping UI / IDE / CLI → the control skill, which is the project's `verify-<app>` skill (plus `properties-<app>` when present for web UIs). Without one, Playwright or Chrome DevTools through the browser tools for UI, a `tmux` session for a CLI or TUI.
@@ -111,7 +112,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 Spend other subagents only where isolation pays:
 
-- **One unified fresh-context verifier:** audits breakage, downstream safety (`blast-radius`), workaround comments, and check integrity in a single pass so the judge is never the author. Reserve multi-seat **interrogate** or **arena** panels for genuinely high-stakes, contested work or explicit requests.
+- **One unified fresh-context verifier:** audits breakage, downstream safety (`blast-radius`), every added comment (`no-comments`), and check integrity in a single pass so the judge is never the author. Reserve multi-seat **interrogate** or **arena** panels for genuinely high-stakes, contested work or explicit requests.
 - **Races and variants:** **swarm** races, or 2–3 isolated A/B worktree variants when contradicting bug logics cannot be settled by tests.
 - **Real context-bloat or permission isolation:** read-only `Explore` only when searching massive trees, git history, or huge logs that would pollute main context (read directly in the main loop for normal lookups).
 
