@@ -40,9 +40,26 @@ want="$(printf 'turns\t5\nagents\t2\nmode_rereads\t1\ndocuments\t2\nwords\t%d' $
 got="$("$HERE/run-stats.py" "$WORK/run.jsonl" 2>&1)"
 [ "$got" = "$want" ] || { printf '✘ run-stats.py on the stand-in run printed:\n%s\nexpected:\n%s\n' "$got" "$want" >&2; failed=1; }
 
+mkdir -p "$WORK/chat/subagents"
+agent() { cat > "$WORK/chat/subagents/agent-$1.jsonl"; [ -z "$2" ] || echo "$2" > "$WORK/chat/subagents/agent-$1.meta.json"; }
+{ reads poteto-mode/SKILL.md; reads poteto-mode/playbooks/bug-fix.md; } | agent own '{}'
+{ reads poteto-mode/worker.md; reads poteto-mode/SKILL.md; } | agent child '{"parentAgentId":"own"}'
+reads poteto-mode/worker.md | agent grandchild '{"parentAgentId":"child"}'
+reads poteto-mode/SKILL.md | agent other '{}'
+reads poteto-mode/SKILL.md | agent niece '{"parentAgentId":"other"}'
+reads poteto-mode/SKILL.md | agent stray ''
+ln -s "$WORK/chat/subagents/agent-own.jsonl" "$WORK/own.output"
+
+want="$(printf 'turns\t2\nagents\t2\nmode_rereads\t1\ndocuments\t2\nwords\t%d' $((mode + playbook + worker + mode + worker)))"
+for owner in "$WORK/chat/subagents/agent-own.jsonl" "$WORK/own.output"; do
+  got="$("$HERE/run-stats.py" "$owner" 2>&1)"
+  [ "$got" = "$want" ] || { printf '✘ run-stats.py on a run that an agent owns, given %s, printed:\n%s\nexpected:\n%s\n' "$(basename "$owner")" "$got" "$want" >&2; failed=1; }
+done
+
 status() { local rc=0; "$HERE/run-stats.py" "$@" > /dev/null 2>&1 || rc=$?; echo "$rc"; }
 [ "$(status)" = 2 ] || { echo "✘ run-stats.py with no transcript: expected exit 2" >&2; failed=1; }
 [ "$(status "$WORK/run.jsonl" extra)" = 2 ] || { echo "✘ run-stats.py with two arguments: expected exit 2" >&2; failed=1; }
 [ "$(status "$WORK/none.jsonl")" = 1 ] || { echo "✘ run-stats.py on a missing transcript: expected exit 1" >&2; failed=1; }
+[ "$(status "$WORK/chat/subagents/agent-stray.jsonl")" = 1 ] || { echo "✘ run-stats.py on an agent's transcript with no .meta.json beside it: expected exit 1" >&2; failed=1; }
 
 exit $failed

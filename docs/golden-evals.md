@@ -33,4 +33,4 @@ Record these numbers for baseline and variant across every trial.
 - **Quality.** Blinded rubric pass rate and any task whose outcome flipped between trials.
 - **Latency.** Wall time from kickoff to final reply.
 - **Cost.** Total tokens and subagent spawn count, split into coding, verification, and parallel spawns.
-- **Load.** The five numbers that `skills/poteto-mode/scripts/run-stats.py` prints for the run's transcript. They count the turns of the chat that owns the run, its agents, and the jeanz text they opened.
+- **Load.** The five numbers that `skills/poteto-mode/scripts/run-stats.py` prints for the run's transcript. They count the turns of the chat or the candidate that owns the run, its agents, and the jeanz text they opened.
